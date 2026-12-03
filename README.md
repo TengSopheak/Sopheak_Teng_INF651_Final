@@ -4,9 +4,7 @@ TigerPath helps FHSU students find campus resources and keep track of a follow-u
 
 ## Open the app
 
-Run `git clone ` and open `index.html` in a current browser. HTML, CSS, scripts, fonts, and Bootstrap CSS are included. You can browse the directory and manage tasks offline. Official resource pages require an internet connection.
-
-For a consistent local address and storage origin, run `python3 -m http.server 8000` from the extracted folder. Then open [http://localhost:8000](http://localhost:8000). Browsers handle storage for files opened directly differently, so use the local server if bookmarks or tasks don’t survive a refresh.
+Run `git clone https://github.com/TengSopheak/Sopheak_Teng_INF651_Final.git` and open `index.html` in a current browser. HTML, CSS, scripts, fonts, and Bootstrap CSS are included. You can browse the directory and manage tasks offline. Official resource pages require an internet connection.
 
 ## Features
 
