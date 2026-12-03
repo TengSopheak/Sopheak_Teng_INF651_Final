@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+            name="description"
+            content="Find FHSU student resources, bookmark helpful offices, and make a plan with TigerPath."
+        />
+        <meta name="theme-color" content="#171715" />
+        <title>TigerPath | FHSU Student Support</title>
+        <link rel="icon" href="assets/tigerpath.svg" type="image/svg+xml" />
+        <link rel="stylesheet" href="assets/bootstrap.min.css" />
+        <link rel="stylesheet" href="styles.css" />
+        <script defer src="resources.js"></script>
+        <script defer src="app.js"></script>
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+        <div class="app-shell">
+            <aside class="sidebar" aria-label="TigerPath">
+                <a class="brand" href="#directory">
+                    <img
+                        src="assets/tigerpath.svg"
+                        alt=""
+                        width="42"
+                        height="42"
+                    />
+                    <span
+                        ><strong>TigerPath</strong
+                        ><small>FHSU student support</small></span
+                    >
+                </a>
+                <nav class="side-nav" aria-label="Main navigation">
+                    <a
+                        href="#directory"
+                        data-view="directory"
+                        aria-current="page"
+                        ><span data-icon="compass"></span
+                        ><span>Explore resources</span></a
+                    >
+                    <a href="#saved" data-view="saved"
+                        ><span data-icon="bookmark"></span
+                        ><span>Saved resources</span
+                        ><span class="nav-count" id="saved-count" hidden></span
+                    ></a>
+                    <a href="#tasks" data-view="tasks"
+                        ><span data-icon="check-square"></span
+                        ><span>My next steps</span
+                        ><span class="nav-count" id="task-count" hidden></span
+                    ></a>
+                </nav>
+                <div class="sidebar-bottom">
+                    <div class="support-note">
+                        <span class="support-icon" data-icon="life-buoy"></span>
+                        <h2>Unsure where to start?</h2>
+                        <p>
+                            The FHSU Care Team can help you find the right
+                            office.
+                        </p>
+                        <a href="https://www.fhsu.edu/success/care/"
+                            >Visit the Care Team</a
+                        >
+                    </div>
+                    <button
+                        class="about-button"
+                        type="button"
+                        data-action="about"
+                    >
+                        <span data-icon="info"></span>About TigerPath
+                    </button>
+                </div>
+            </aside>
+
+            <div class="workspace">
+                <header class="topbar">
+                    <p>Fort Hays State University</p>
+                    <span class="prototype-label"
+                        ><span data-icon="flask"></span>Student prototype</span
+                    >
+                </header>
+
+                <main id="main" tabindex="-1" class="main-content">
+                    <noscript
+                        ><p class="alert alert-warning">
+                            Turn on JavaScript to use TigerPath, or browse the
+                            <a
+                                href="https://www.fhsu.edu/student-affairs/students"
+                                >official FHSU resource directory</a
+                            >.
+                        </p></noscript
+                    >
+                    <section
+                        id="directory-view"
+                        aria-labelledby="directory-title"
+                    >
+                        <div class="hero">
+                            <img
+                                src="assets/campus.webp"
+                                width="1230"
+                                height="820"
+                                alt=""
+                                fetchpriority="high"
+                            />
+                            <div class="hero-content">
+                                <p class="hero-label">
+                                    <span></span>FHSU campus resources
+                                </p>
+                                <h1 id="directory-title" tabindex="-1">
+                                    Find your<br /><em>next step.</em>
+                                </h1>
+                                <p class="hero-copy">
+                                    Find help with classes, food, money, and
+                                    more. Save the resources you need and make a
+                                    plan to follow up.
+                                </p>
+                            </div>
+                        </div>
+                        <section
+                            class="directory-section"
+                            aria-labelledby="resource-title"
+                        >
+                            <div class="section-heading">
+                                <h2 id="resource-title">Resource directory</h2>
+                                <p>
+                                    Search by name or topic, or choose a
+                                    category to get started.
+                                </p>
+                            </div>
+                            <form
+                                class="filters"
+                                id="resource-filters"
+                                role="search"
+                                aria-label="Find resources"
+                            >
+                                <div class="field search-field">
+                                    <label for="search">Search resources</label>
+                                    <div class="search-input">
+                                        <span data-icon="search"></span>
+                                        <input
+                                            type="search"
+                                            id="search"
+                                            class="form-control"
+                                            placeholder="Try tutoring, food, or financial aid"
+                                        />
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label for="category">Category</label>
+                                    <select id="category" class="form-select">
+                                        <option value="">All categories</option>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label for="availability"
+                                        >Availability</label
+                                    >
+                                    <select
+                                        id="availability"
+                                        class="form-select"
+                                    >
+                                        <option value="">Any format</option>
+                                        <option value="campus">
+                                            On campus
+                                        </option>
+                                        <option value="online">Online</option>
+                                        <option value="both">
+                                            Both formats
+                                        </option>
+                                    </select>
+                                </div>
+                            </form>
+                            <div class="results-toolbar">
+                                <p
+                                    class="result-count"
+                                    id="result-count"
+                                    role="status"
+                                ></p>
+                                <div class="results-actions">
+                                    <button
+                                        type="button"
+                                        class="text-button"
+                                        data-action="clear"
+                                        id="clear-filters"
+                                        hidden
+                                    >
+                                        Clear filters
+                                    </button>
+                                    <div class="sort-field">
+                                        <label for="sort">Sort by</label>
+                                        <select
+                                            id="sort"
+                                            class="form-select form-select-sm"
+                                        >
+                                            <option value="featured">
+                                                Featured
+                                            </option>
+                                            <option value="name">
+                                                Name A–Z
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="resource-grid" class="resource-grid"></div>
+                        </section>
+                    </section>
+
+                    <section
+                        id="saved-view"
+                        aria-labelledby="saved-title"
+                        hidden
+                    >
+                        <header class="view-heading">
+                            <span
+                                class="section-icon"
+                                data-icon="bookmark"
+                            ></span>
+                            <h1 id="saved-title" tabindex="-1">
+                                Saved resources
+                            </h1>
+                            <p>
+                                Keep the campus resources you want to come back
+                                to in one place.
+                            </p>
+                        </header>
+                        <p
+                            class="result-count saved-results"
+                            id="saved-results"
+                        ></p>
+                        <div id="saved-grid" class="resource-grid"></div>
+                    </section>
+
+                    <section
+                        id="tasks-view"
+                        aria-labelledby="tasks-title"
+                        hidden
+                    >
+                        <header class="view-heading tasks-heading">
+                            <div>
+                                <span
+                                    class="section-icon"
+                                    data-icon="check-square"
+                                ></span>
+                                <h1 id="tasks-title" tabindex="-1">
+                                    My next steps
+                                </h1>
+                                <p>
+                                    Plan a call, visit, or follow-up with an
+                                    office.
+                                </p>
+                            </div>
+                            <button
+                                type="button"
+                                class="ui-button primary-button"
+                                id="add-task"
+                                data-action="add-task"
+                            >
+                                <span data-icon="plus"></span>Add a task
+                            </button>
+                        </header>
+                        <div class="task-columns">
+                            <section
+                                class="task-board"
+                                aria-labelledby="upcoming-title"
+                            >
+                                <header>
+                                    <span data-icon="calendar"></span>
+                                    <h2 id="upcoming-title" tabindex="-1">
+                                        Upcoming
+                                    </h2>
+                                    <span
+                                        class="board-count"
+                                        id="upcoming-count"
+                                    ></span>
+                                </header>
+                                <div id="upcoming-list"></div>
+                            </section>
+                            <section
+                                class="task-board"
+                                aria-labelledby="completed-title"
+                            >
+                                <header>
+                                    <span data-icon="check-circle"></span>
+                                    <h2 id="completed-title" tabindex="-1">
+                                        Completed
+                                    </h2>
+                                    <span
+                                        class="board-count"
+                                        id="completed-count"
+                                    ></span>
+                                </header>
+                                <div id="completed-list"></div>
+                            </section>
+                        </div>
+                    </section>
+                </main>
+
+                <footer class="footer">
+                    <p>
+                        TigerPath is a student prototype. Confirm current hours
+                        and requirements with the resource office.
+                    </p>
+                    <a href="https://www.fhsu.edu/student-affairs/students"
+                        >Official FHSU resources</a
+                    >
+                    <button
+                        type="button"
+                        class="text-button footer-about"
+                        data-action="about"
+                    >
+                        About TigerPath
+                    </button>
+                </footer>
+            </div>
+        </div>
+
+        <dialog id="resource-dialog" aria-labelledby="resource-dialog-title">
+            <div class="dialog-inner">
+                <button
+                    type="button"
+                    class="icon-button dialog-close"
+                    data-action="close-dialog"
+                    aria-label="Close resource details"
+                    autofocus
+                    data-icon="x"
+                ></button>
+                <div id="resource-detail"></div>
+            </div>
+        </dialog>
+
+        <dialog id="task-dialog" aria-labelledby="task-dialog-title">
+            <div class="dialog-inner">
+                <button
+                    type="button"
+                    class="icon-button dialog-close"
+                    data-action="close-dialog"
+                    aria-label="Close task form"
+                    data-icon="x"
+                ></button>
+                <h2 id="task-dialog-title">Add a task</h2>
+                <form
+                    id="task-form"
+                    aria-labelledby="task-dialog-title"
+                    novalidate
+                >
+                    <div class="field">
+                        <label for="task-title"
+                            >Task
+                            <span class="required-label"
+                                >(required)</span
+                            ></label
+                        >
+                        <input
+                            class="form-control"
+                            id="task-title"
+                            name="title"
+                            type="text"
+                            required
+                            maxlength="100"
+                            placeholder="Book a tutoring visit"
+                            aria-describedby="task-hint task-title-error"
+                            autocomplete="off"
+                            autofocus
+                        />
+                        <p class="field-hint" id="task-hint">
+                            Use up to 100 characters and leave out personal
+                            details.
+                        </p>
+                        <p class="field-error" id="task-title-error" hidden></p>
+                    </div>
+                    <div class="field">
+                        <label for="task-resource"
+                            >Link a resource <span>(optional)</span></label
+                        >
+                        <select
+                            class="form-select"
+                            id="task-resource"
+                            name="resource"
+                        >
+                            <option value="">No resource</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="task-date"
+                            >Due date <span>(optional)</span></label
+                        >
+                        <input
+                            class="form-control"
+                            id="task-date"
+                            name="date"
+                            type="date"
+                            min="1900-01-01"
+                            max="9999-12-31"
+                            aria-describedby="task-date-error"
+                        />
+                        <p class="field-error" id="task-date-error" hidden></p>
+                    </div>
+                    <div class="dialog-actions">
+                        <button
+                            type="button"
+                            class="ui-button secondary-button"
+                            data-action="close-dialog"
+                        >
+                            Cancel
+                        </button>
+                        <button type="submit" class="ui-button primary-button">
+                            Save task
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </dialog>
+
+        <dialog
+            id="delete-dialog"
+            aria-labelledby="delete-title"
+            aria-describedby="delete-description"
+        >
+            <div class="dialog-inner">
+                <h2 id="delete-title">Delete this task?</h2>
+                <p id="delete-description"></p>
+                <div class="dialog-actions">
+                    <button
+                        type="button"
+                        class="ui-button secondary-button"
+                        data-action="close-dialog"
+                        autofocus
+                    >
+                        Keep task
+                    </button>
+                    <button
+                        type="button"
+                        class="ui-button danger-button"
+                        data-action="confirm-delete"
+                    >
+                        Delete task
+                    </button>
+                </div>
+            </div>
+        </dialog>
+
+        <dialog id="about-dialog" aria-labelledby="about-title">
+            <div class="dialog-inner">
+                <button
+                    type="button"
+                    class="icon-button dialog-close"
+                    data-action="close-dialog"
+                    aria-label="Close about TigerPath"
+                    data-icon="x"
+                    autofocus
+                ></button>
+                <h2 id="about-title">About TigerPath</h2>
+                <p>
+                    TigerPath is a student class prototype for finding FHSU
+                    resources and planning a follow-up. Use the official pages
+                    for current hours, requirements, and help from the office.
+                </p>
+                <h3>Your bookmarks and tasks</h3>
+                <p>
+                    They’re stored in this browser. This prototype does not send
+                    them anywhere or sync them between devices.
+                </p>
+                <h3>Why we built it</h3>
+                <p>
+                    In The Hope Center’s survey of 74,350 students at 91
+                    participating institutions in 16 states, 65% reported that
+                    they were unaware of available support. The survey findings
+                    describe the participating institutions.
+                </p>
+                <a
+                    href="https://hope.temple.edu/research/hope-center-basic-needs-survey/2023-2024-student-basic-needs-survey-report"
+                    >Read The Hope Center’s survey report</a
+                >
+            </div>
+        </dialog>
+
+        <div class="feedback-rail">
+            <p
+                id="feedback"
+                class="feedback"
+                role="status"
+                aria-atomic="true"
+            ></p>
+        </div>
+    </body>
+</html>
